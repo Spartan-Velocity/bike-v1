@@ -8,6 +8,7 @@ class MotorController {
     volatile static inline bool paramOk = false;
     volatile static inline uint16_t expectedAddr = 0;
 
+    
     volatile static inline uint16_t thrvoltage = 0;     // 0x0A3 throttle, 10-bit
     volatile static inline uint8_t current_torque = 0;  // 0x0AC torque feedback
     volatile static inline uint8_t vsmState = 0;        // 0x0AA VSM state
@@ -16,16 +17,18 @@ class MotorController {
     volatile static inline int32_t veh_speed = 0;
     volatile static inline int16_t flux = 0;
 
+
     static inline uint32_t torque = 90;
+    static inline bool enable = 3;
     const static inline uint8_t iqCurrent = 200;
     const static inline uint8_t idCurrent = 200;
     volatile bool direction = 1;
 
     static inline elapsedMillis elapsed{};
 
-    static void onFault(const Message& msg);
+    static inline void onFault(const Message& msg);
 
-    static void sendCommand(uint8_t torque, uint8_t speed, uint8_t direction, uint8_t flags,
+    static void sendCommand(uint8_t torque, uint8_t direction, uint8_t flags,
                             uint8_t torqueLimit);
     static void torqueCmd();
    

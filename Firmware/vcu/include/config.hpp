@@ -51,7 +51,7 @@ constexpr uint16_t PARAMS[][2] = {
     {0x008F, 0}, // Inv_cmd_mode (CAN 0 OR VSM 1)
 
     {0x0070, 500}, // Inverter Overtemp x10
-    {0x0098, 629}, // Gamma Adjust x10
+    {0x0098, 400}, // Gamma Adjust x10
 
     {0x00F1, 12}, //PWM Nominal Freq kHz
     {0x00F6, 12}, // PWM minimum variable Freq kHz
