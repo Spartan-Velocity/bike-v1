@@ -24,7 +24,7 @@ void setup() {
     initSerial();
 
     CANController::init();
-    // MotorController::init();
+    MotorController::init();
     PumpController::init();
     gateController::init();
     // DisplayController::writeVal("loaded", 1);
@@ -32,5 +32,5 @@ void setup() {
 
 void loop() {
     CANController::poll();
-    // MotorController::poll();
+    MotorController::poll();
 }
