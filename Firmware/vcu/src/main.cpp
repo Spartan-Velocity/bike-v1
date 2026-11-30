@@ -1,11 +1,11 @@
 #include <Arduino.h>
 
 #include <elapsedMillis.h>
-#include "pumpController.hpp"
 #include "canController.hpp"
 #include "displayController.hpp"
-#include "motorController.hpp"
 #include "gateController.hpp"
+#include "motorController.hpp"
+#include "pumpController.hpp"
 
 namespace {
 

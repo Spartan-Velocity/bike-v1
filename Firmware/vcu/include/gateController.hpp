@@ -6,8 +6,6 @@
 struct gateController {
     bool driver = 0;
     static inline elapsedMillis elapsed{};
-    
-
 
     static const inline int gateLedGreen = 7;
     static const inline int gateLedRed = 6;

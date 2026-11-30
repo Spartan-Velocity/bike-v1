@@ -1,6 +1,5 @@
 #include "gateController.hpp"
 
-
 void gateController::init() {
     pinMode(gateCommEnable, OUTPUT);
     pinMode(gateDriveEnable, OUTPUT);
@@ -11,7 +10,6 @@ void gateController::init() {
 void gateController::setHigh(uint8_t gate) {
     digitalWrite(gate, 1);
 }
-
 
 void gateController::setLow(uint8_t gate) {
     digitalWrite(gate, 0);
