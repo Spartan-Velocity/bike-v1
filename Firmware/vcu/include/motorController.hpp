@@ -1,32 +1,39 @@
 #pragma once
 
 #include <elapsedMillis.h>
-#include <stdint.h>
 
 #include "canController.hpp"
 
 class MotorController {
+    volatile static inline bool paramRecieved = false;
+    volatile static inline bool paramOk = false;
+    volatile static inline uint16_t expectedAddr = 0;
+
+    volatile static inline uint16_t thrvoltage = 0;     // 0x0A3 throttle, 10-bit
+    volatile static inline uint8_t current_torque = 0;  // 0x0AC torque feedback
+    volatile static inline uint8_t vsmState = 0;        // 0x0AA VSM state
+    volatile static inline uint32_t runFault = 0;       // 0x0AB run fault word
+    volatile static inline bool lockout = true;
+    volatile static inline int32_t veh_speed = 0;
+    volatile static inline int16_t flux = 0;
+
+    static inline uint32_t torque = 90;
+    static inline bool enable = 3;
+    const static inline uint8_t iqCurrent = 200;
+    const static inline uint8_t idCurrent = 200;
+    volatile bool direction = 1;
+
+    static inline elapsedMillis elapsed{};
+
+    static inline void onFault(const Message& msg);
+
+    static void sendCommand(uint8_t torque, uint8_t direction, uint8_t flags, uint8_t torqueLimit);
+    static void torqueCmd();
+
   public:
     static void init();
     static void poll();
-
-  private:
-    inline static volatile bool paramRecieved{false};
-    inline static volatile bool paramOk{false};
-    inline static volatile uint16_t expectedAddr{};
-
-    inline static bool enabled{false};
-    inline static bool lockout{true};
-
-    inline static int16_t toruqe{};
-
-    inline static elapsedMillis elapsed{};
-
-    static void sendCommandMessage();
-
-    static void onStateMessage(const Message& msg);
-
-    static void onThrottleMsg(const Message& msg);
-    static void onTempMsg(const Message& msg);
-    static void onSpeedMsg(const Message& msg);
 };
+
+// The single motor instance, defined (and wired up) in motorController.cpp.
+// extern MotorDriver motor;

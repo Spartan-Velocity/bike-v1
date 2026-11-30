@@ -3913,7 +3913,7 @@
 	)
 	(wire
 		(pts
-			(xy 78.74 113.03) (xy 78.74 116.84)
+			(xy 64.77 114.3) (xy 64.77 118.11)
 		)
 		(stroke
 			(width 0)
@@ -4013,7 +4013,7 @@
 	)
 	(wire
 		(pts
-			(xy 76.2 113.03) (xy 76.2 116.84)
+			(xy 62.23 114.3) (xy 62.23 118.11)
 		)
 		(stroke
 			(width 0)
@@ -4303,7 +4303,7 @@
 	)
 	(wire
 		(pts
-			(xy 90.17 113.03) (xy 90.17 118.11)
+			(xy 76.2 114.3) (xy 76.2 119.38)
 		)
 		(stroke
 			(width 0)
@@ -4320,6 +4320,16 @@
 			(type default)
 		)
 		(uuid "80a145d9-997c-43d5-a149-37c043967244")
+	)
+	(wire
+		(pts
+			(xy 34.29 113.03) (xy 34.29 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8219dc5c-3348-47af-9d18-745410ad54a9")
 	)
 	(wire
 		(pts
@@ -4403,16 +4413,6 @@
 	)
 	(wire
 		(pts
-			(xy 48.26 113.03) (xy 48.26 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9af7601b-f54f-4f80-85ee-aa474e7b2a63")
-	)
-	(wire
-		(pts
 			(xy 153.67 177.8) (xy 158.75 177.8)
 		)
 		(stroke
@@ -4433,7 +4433,7 @@
 	)
 	(wire
 		(pts
-			(xy 62.23 113.03) (xy 62.23 115.57)
+			(xy 48.26 114.3) (xy 48.26 116.84)
 		)
 		(stroke
 			(width 0)
@@ -4500,16 +4500,6 @@
 			(type default)
 		)
 		(uuid "b6decfce-6f5d-4a42-833e-f662db8bc2d0")
-	)
-	(wire
-		(pts
-			(xy 50.8 113.03) (xy 50.8 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b747ffca-2e77-48e5-b6f2-e6851a8fb08b")
 	)
 	(wire
 		(pts
@@ -4623,7 +4613,7 @@
 	)
 	(wire
 		(pts
-			(xy 95.25 113.03) (xy 95.25 118.11)
+			(xy 81.28 114.3) (xy 81.28 119.38)
 		)
 		(stroke
 			(width 0)
@@ -4643,7 +4633,7 @@
 	)
 	(wire
 		(pts
-			(xy 64.77 113.03) (xy 64.77 115.57)
+			(xy 50.8 114.3) (xy 50.8 116.84)
 		)
 		(stroke
 			(width 0)
@@ -5035,7 +5025,7 @@
 	)
 	(global_label "CAN+"
 		(shape input)
-		(at 62.23 115.57 270)
+		(at 48.26 116.84 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5045,7 +5035,7 @@
 		)
 		(uuid "1072ba33-6ef0-40fc-9359-cca8acb4395a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 62.23 123.8167 90)
+			(at 48.26 125.0867 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5059,7 +5049,7 @@
 	)
 	(global_label "CAN-"
 		(shape input)
-		(at 64.77 115.57 270)
+		(at 50.8 116.84 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5069,7 +5059,7 @@
 		)
 		(uuid "11838f92-f452-4fb1-a184-65fee89a4568")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 64.77 123.8167 90)
+			(at 50.8 125.0867 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5323,7 +5313,7 @@
 	)
 	(global_label "GND"
 		(shape input)
-		(at 92.71 118.11 270)
+		(at 78.74 119.38 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5333,7 +5323,7 @@
 		)
 		(uuid "48f3a36b-a5b9-4621-83de-8675fabc4114")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 92.71 124.9657 90)
+			(at 78.74 126.2357 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5563,7 +5553,7 @@
 	)
 	(global_label "+5v"
 		(shape input)
-		(at 95.25 118.11 270)
+		(at 81.28 119.38 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5573,7 +5563,7 @@
 		)
 		(uuid "631d3376-fc7a-466a-9ae6-f94166f75d01")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 95.25 124.8447 90)
+			(at 81.28 126.1147 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5654,30 +5644,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-			)
-		)
-	)
-	(global_label "CAN-"
-		(shape input)
-		(at 50.8 116.84 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "66d5fd22-13ac-461c-8487-8a287c684ad4")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 50.8 125.0867 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
 			)
 		)
 	)
@@ -5851,7 +5817,7 @@
 	)
 	(global_label "+12v"
 		(shape input)
-		(at 76.2 116.84 270)
+		(at 62.23 118.11 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5861,7 +5827,7 @@
 		)
 		(uuid "7a929522-2504-4ccc-b7a9-0435d9deaef7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 76.2 124.7842 90)
+			(at 62.23 126.0542 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5995,7 +5961,7 @@
 	)
 	(global_label "GND"
 		(shape input)
-		(at 78.74 116.84 270)
+		(at 64.77 118.11 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6005,7 +5971,7 @@
 		)
 		(uuid "a282e58d-5ec0-4e55-bfba-14e454382ae9")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 78.74 123.6957 90)
+			(at 64.77 124.9657 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6209,30 +6175,6 @@
 			)
 		)
 	)
-	(global_label "CAN+"
-		(shape input)
-		(at 48.26 116.84 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "c3aa54a8-b66d-45a0-9694-c2665fbba8e1")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 48.26 125.0867 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
 	(global_label "SDA"
 		(shape input)
 		(at 54.61 210.82 90)
@@ -6283,7 +6225,7 @@
 	)
 	(global_label "+12v"
 		(shape input)
-		(at 90.17 118.11 270)
+		(at 76.2 119.38 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6293,7 +6235,7 @@
 		)
 		(uuid "d7eb4bcf-9483-4a76-8b96-35a6426059c6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 90.17 126.0542 90)
+			(at 76.2 127.3242 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6675,87 +6617,6 @@
 			(project "vcu-version-3"
 				(path "/d95ca8b4-e7c4-4925-aa6c-926b23ef5bc4"
 					(reference "R4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Conn_01x02:Conn_01x02")
-		(at 48.26 107.95 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3a6bb246-9513-4183-95ea-04b1c5db548e")
-		(property "Reference" "J3"
-			(at 46.99 101.346 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "Conn_01x02"
-			(at 46.736 104.14 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Connector_JST:JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal"
-			(at 48.26 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 48.26 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 48.26 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "46b23a4b-dbf0-47b3-8f36-8da2d93daef2")
-		)
-		(pin "1"
-			(uuid "b5057a39-ad9c-4fba-959c-83c0288b57c4")
-		)
-		(instances
-			(project "vcu-version-3"
-				(path "/d95ca8b4-e7c4-4925-aa6c-926b23ef5bc4"
-					(reference "J3")
 					(unit 1)
 				)
 			)
@@ -8195,7 +8056,7 @@
 	)
 	(symbol
 		(lib_id "Conn_01x03:Conn_01x03")
-		(at 92.71 107.95 90)
+		(at 78.74 109.22 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8205,7 +8066,7 @@
 		(dnp no)
 		(uuid "8906d39a-1ee3-408a-bd62-a8e39a54a637")
 		(property "Reference" "J6"
-			(at 90.932 102.108 90)
+			(at 76.962 103.378 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8216,7 +8077,7 @@
 			)
 		)
 		(property "Value" "Conn_01x03"
-			(at 88.646 105.156 90)
+			(at 74.676 106.426 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8227,7 +8088,7 @@
 			)
 		)
 		(property "Footprint" "Connector_JST:JST_XH_S3B-XH-A_1x03_P2.50mm_Horizontal"
-			(at 92.71 107.95 0)
+			(at 78.74 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8238,7 +8099,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 92.71 107.95 0)
+			(at 78.74 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8249,7 +8110,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 92.71 107.95 0)
+			(at 78.74 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9185,7 +9046,7 @@
 	)
 	(symbol
 		(lib_id "Conn_01x02:Conn_01x02")
-		(at 62.23 107.95 90)
+		(at 48.26 109.22 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9195,7 +9056,7 @@
 		(dnp no)
 		(uuid "eb0d96c3-fc07-4f2f-a9be-81579a250f73")
 		(property "Reference" "J4"
-			(at 60.96 101.346 90)
+			(at 46.99 102.616 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9206,7 +9067,7 @@
 			)
 		)
 		(property "Value" "Conn_01x02"
-			(at 60.706 104.14 90)
+			(at 46.736 105.41 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9217,7 +9078,7 @@
 			)
 		)
 		(property "Footprint" "Connector_JST:JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal"
-			(at 62.23 107.95 0)
+			(at 48.26 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9228,7 +9089,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 62.23 107.95 0)
+			(at 48.26 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9239,7 +9100,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 62.23 107.95 0)
+			(at 48.26 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9366,7 +9227,7 @@
 	)
 	(symbol
 		(lib_id "Conn_01x02:Conn_01x02")
-		(at 76.2 107.95 90)
+		(at 62.23 109.22 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9376,7 +9237,7 @@
 		(dnp no)
 		(uuid "f4ec3639-cb2e-4bac-8462-24a4985afc08")
 		(property "Reference" "J5"
-			(at 74.93 101.346 90)
+			(at 60.96 102.616 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9387,7 +9248,7 @@
 			)
 		)
 		(property "Value" "Conn_01x02"
-			(at 74.676 104.14 90)
+			(at 60.706 105.41 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9398,7 +9259,7 @@
 			)
 		)
 		(property "Footprint" "Connector_JST:JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal"
-			(at 76.2 107.95 0)
+			(at 62.23 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9409,7 +9270,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 76.2 107.95 0)
+			(at 62.23 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9420,7 +9281,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 76.2 107.95 0)
+			(at 62.23 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
