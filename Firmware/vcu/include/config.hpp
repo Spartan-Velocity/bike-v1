@@ -17,11 +17,12 @@ namespace motorConfig {
 
 constexpr uint32_t WHEEL_CONTROLLER_CANID = 0x0A0U;
 
-constexpr uint32_t MSGID_TX_COMMAND = WHEEL_CONTROLLER_CANID + 0x20U;  // 0x0C0 heartbeat
-constexpr uint32_t MSGID_RT_ANALOG = WHEEL_CONTROLLER_CANID + 0x03U;   // 0x0A3 throttle input
-constexpr uint32_t MSGID_RT_STATES = WHEEL_CONTROLLER_CANID + 0x0AU;   // 0x0AA VSM states
-constexpr uint32_t MSGID_RT_FAULTS = WHEEL_CONTROLLER_CANID + 0x0BU;   // 0x0AB fault codes
-constexpr uint32_t MSGID_RT_TORQUE = WHEEL_CONTROLLER_CANID + 0x0CU;   // 0x0AC torque feedback
+constexpr uint32_t MSGID_TX_COMMAND = WHEEL_CONTROLLER_CANID + 0x20U;   // 0x0C0 heartbeat
+constexpr uint32_t MSGID_RT_ANALOG = WHEEL_CONTROLLER_CANID + 0x03U;    // 0x0A3 throttle input
+constexpr uint32_t MSGID_RT_STATES = WHEEL_CONTROLLER_CANID + 0x0AU;    // 0x0AA VSM states
+constexpr uint32_t MSGID_RT_FAULTS = WHEEL_CONTROLLER_CANID + 0x0BU;    // 0x0AB fault codes
+constexpr uint32_t MSGID_RT_THROTTLE = WHEEL_CONTROLLER_CANID + 0x03U;  // 0x0AB fault codes
+constexpr uint32_t MSGID_RT_TORQUE = WHEEL_CONTROLLER_CANID + 0x0CU;    // 0x0AC torque feedback
 
 constexpr uint32_t MSGID_TX_PARAM = WHEEL_CONTROLLER_CANID + 0x21U;  // 0x0C1 param request
 constexpr uint32_t MSGID_RX_PARAM = WHEEL_CONTROLLER_CANID + 0x22U;  // 0x0C2 param response
@@ -50,7 +51,7 @@ constexpr uint16_t PARAMS[][2] = {
     {0x008F, 0}, // Inv_cmd_mode (CAN 0 OR VSM 1)
 
     {0x0070, 500}, // Inverter Overtemp x10
-    {0x0098, 629}, // Gamma Adjust x10
+    {0x0098, 400}, // Gamma Adjust x10
 
     {0x00F1, 12}, //PWM Nominal Freq kHz
     {0x00F6, 12}, // PWM minimum variable Freq kHz
@@ -91,3 +92,12 @@ constexpr uint32_t DISPLAY_BAUD = 9600;
 constexpr uint16_t DISPLAY_TIMEOUT = 5000;
 
 }  // namespace displayConfig
+
+static inline auto readU16LE(const uint8_t* p) -> uint16_t {
+    return static_cast<uint16_t>(p[0] | (p[1] << 8));
+}
+
+static inline auto readU32LE(const uint8_t* p) -> uint32_t {
+    return static_cast<uint32_t>(p[0]) | (static_cast<uint32_t>(p[1]) << 8) |
+           (static_cast<uint32_t>(p[2]) << 16) | (static_cast<uint32_t>(p[3]) << 24);
+}

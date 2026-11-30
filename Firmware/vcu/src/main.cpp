@@ -1,10 +1,11 @@
 #include <Arduino.h>
 
 #include <elapsedMillis.h>
-
 #include "canController.hpp"
 #include "displayController.hpp"
+#include "gateController.hpp"
 #include "motorController.hpp"
+#include "pumpController.hpp"
 
 namespace {
 
@@ -23,12 +24,13 @@ void setup() {
     initSerial();
 
     CANController::init();
-    motor.init();
-
-    DisplayController::writeVal("loaded", 1);
+    MotorController::init();
+    PumpController::init();
+    gateController::init();
+    // DisplayController::writeVal("loaded", 1);
 }
 
 void loop() {
     CANController::poll();
-    motor.poll();
+    MotorController::poll();
 }
