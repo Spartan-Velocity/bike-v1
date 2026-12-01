@@ -1,9 +1,6 @@
 #include "motorController.hpp"
 
-#include <FlexCAN_T4.h>
 #include <elapsedMillis.h>
-#include <math.h>
-#include <stdint.h>
 
 #include "canController.hpp"
 #include "config.hpp"
@@ -40,6 +37,16 @@ void MotorController::init() {
         motorConfig::MSGID_RT_FLUX, [](const Message& msg) -> void {
             dFlux = readU16LE(&msg.buf[0]);
             qFlux = readU16LE(&msg.buf[2]);
+        });
+
+    CANController::requestMessages(
+        motorConfig::MSGID_RT_TEMP, [](const Message& msg) -> void {
+            (void)readU16LE(&msg.buf[4]);  // TODO: pass to display
+        });
+
+    CANController::requestMessages(
+        motorConfig::MSGID_RT_SPEED, [](const Message& msg) -> void {
+            (void)readU16LE(&msg.buf[2]);  // TODO: pass to display
         });
 
     for (const auto& param : motorConfig::PARAMS) {

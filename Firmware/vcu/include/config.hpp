@@ -1,7 +1,6 @@
 #pragma once
 
 #include <HardwareSerial.h>
-#include <cstdint>
 
 constexpr uint16_t SERIAL_BAUD = 115200;
 
@@ -24,12 +23,11 @@ constexpr uint32_t MSGID_RT_ANALOG = WHEEL_CONTROLLER_CANID + 0x03U;   // thrott
 constexpr uint32_t MSGID_RT_CURRENT = WHEEL_CONTROLLER_CANID + 0x06U;  // current input
 constexpr uint32_t MSGID_RT_FLUX = WHEEL_CONTROLLER_CANID + 0x08U;     // current input
 
+constexpr uint32_t MSGID_RT_TEMP = WHEEL_CONTROLLER_CANID + 0x02U;  // current input
+constexpr uint32_t MSGID_RT_SPEED = WHEEL_CONTROLLER_CANID + 0x05U;  // current input
+
 constexpr uint32_t MSGID_TX_PARAM = WHEEL_CONTROLLER_CANID + 0x21U;  // param request
 constexpr uint32_t MSGID_RX_PARAM = WHEEL_CONTROLLER_CANID + 0x22U;  // param response
-
-constexpr uint32_t MSGID_RX_THROTTLE = WHEEL_CONTROLLER_CANID + 0x0003U;
-constexpr uint32_t MSGID_RX_TEMP = WHEEL_CONTROLLER_CANID + 0x01U;
-constexpr uint32_t MSGID_RX_SPEED = WHEEL_CONTROLLER_CANID + 0x05U;
 
 // clang-format off
 
