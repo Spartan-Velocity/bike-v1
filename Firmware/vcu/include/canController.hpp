@@ -22,7 +22,7 @@ class CANController {
 
     static auto requestWriteMailbox() -> FLEXCAN_MAILBOX;
 
-    static void write(uint32_t id, const MessageData* data);
+    static void write(uint32_t id, const MessageData* data, bool extended = false);
     static void write(FLEXCAN_MAILBOX mailbox, uint32_t id, const MessageData* data);
 
     static void init();

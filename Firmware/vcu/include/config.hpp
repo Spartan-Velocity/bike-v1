@@ -1,6 +1,8 @@
 #pragma once
 
 #include <HardwareSerial.h>
+#include <stdint.h>
+#include <cstdint>
 
 namespace canConfig {
 
@@ -84,6 +86,17 @@ constexpr int PUMP_PWM_FREQUENCY = 1000;  // Max allowed frequency is 1100Hz
 constexpr float PUMP_PWM_DUTYCYCLE = 14;  // Min allowed duty cycle is 13%
 
 }  // namespace pumpConfig
+
+namespace chargerConfig {
+
+    int TIMEOUT = 1000;
+
+    uint16_t MAX_VOLTAGE = 247.8;
+    uint16_t MAX_AMPERAGE = 20;
+
+    uint32_t MSGID_TX_COMMAND = 0x1806E5F4;
+
+}
 
 namespace displayConfig {
 

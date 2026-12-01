@@ -2,6 +2,7 @@
 
 #include <elapsedMillis.h>
 #include "canController.hpp"
+#include "chargerController.hpp"
 #include "displayController.hpp"
 #include "gateController.hpp"
 #include "motorController.hpp"
@@ -33,4 +34,5 @@ void setup() {
 void loop() {
     CANController::poll();
     MotorController::poll();
+    ChargerController::poll();
 }

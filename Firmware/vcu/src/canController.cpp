@@ -38,10 +38,11 @@ auto CANController::requestWriteMailbox() -> FLEXCAN_MAILBOX {
     return FLEXCAN_MAILBOX(usedMailboxes++);
 }
 
-void CANController::write(uint32_t id, const MessageData* data) {
+void CANController::write(uint32_t id, const MessageData* data, bool extended) {
     CAN_message_t msg;
     msg.id = id;
     msg.len = 8;
+    msg.flags.extended = extended;
     memcpy(msg.buf, data, 8);
 
     getBus().write(msg);
