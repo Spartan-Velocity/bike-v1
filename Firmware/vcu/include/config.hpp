@@ -22,7 +22,7 @@ constexpr uint32_t MSGID_RT_FAULT = WHEEL_CONTROLLER_CANID + 0x0BU;    // faulte
 
 constexpr uint32_t MSGID_RT_ANALOG = WHEEL_CONTROLLER_CANID + 0x03U;   // throttle input
 constexpr uint32_t MSGID_RT_CURRENT = WHEEL_CONTROLLER_CANID + 0x06U;  // current input
-constexpr uint32_t MSGID_RT_FLUX = WHEEL_CONTROLLER_CANID + 0x08U;  // current input
+constexpr uint32_t MSGID_RT_FLUX = WHEEL_CONTROLLER_CANID + 0x08U;     // current input
 
 constexpr uint32_t MSGID_TX_PARAM = WHEEL_CONTROLLER_CANID + 0x21U;  // param request
 constexpr uint32_t MSGID_RX_PARAM = WHEEL_CONTROLLER_CANID + 0x22U;  // param response
