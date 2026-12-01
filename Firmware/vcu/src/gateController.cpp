@@ -1,16 +1,17 @@
 #include "gateController.hpp"
+#include "config.hpp"
 
-void gateController::init() {
-    pinMode(gateCommEnable, OUTPUT);
-    pinMode(gateDriveEnable, OUTPUT);
-    pinMode(gateLedGreen, OUTPUT);
-    pinMode(gateLedRed, OUTPUT);
+void GateController::init() {
+    pinMode(gateConfig::gateCommEnable, OUTPUT);
+    pinMode(gateConfig::gateDriveEnable, OUTPUT);
+    pinMode(gateConfig::gateLedGreen, OUTPUT);
+    pinMode(gateConfig::gateLedRed, OUTPUT);
 }
 
-void gateController::setHigh(uint8_t gate) {
+void GateController::setHigh(uint8_t gate) {
     digitalWrite(gate, 1);
 }
 
-void gateController::setLow(uint8_t gate) {
+void GateController::setLow(uint8_t gate) {
     digitalWrite(gate, 0);
 }

@@ -1,6 +1,6 @@
 #pragma once
 
 class PumpController {
-  public:
+public:
     static void init();
 };
