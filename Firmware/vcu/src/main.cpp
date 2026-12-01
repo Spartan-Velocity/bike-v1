@@ -1,8 +1,9 @@
 #include <Arduino.h>
 
 #include <elapsedMillis.h>
+
 #include "canController.hpp"
-#include "displayController.hpp"
+#include "config.hpp"
 #include "gateController.hpp"
 #include "motorController.hpp"
 #include "pumpController.hpp"
@@ -11,7 +12,7 @@ namespace {
 
 void initSerial() {
     elapsedMillis timeout{};
-    Serial.begin(115200);
+    Serial.begin(SERIAL_BAUD);
 
     while (!Serial && timeout < 3000) {
     }
@@ -26,8 +27,7 @@ void setup() {
     CANController::init();
     MotorController::init();
     PumpController::init();
-    gateController::init();
-    // DisplayController::writeVal("loaded", 1);
+    GateController::init();
 }
 
 void loop() {
