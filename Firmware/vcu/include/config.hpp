@@ -2,6 +2,8 @@
 
 #include <HardwareSerial.h>
 
+#include <stddef.h>
+
 constexpr uint16_t SERIAL_BAUD = 115200;
 
 namespace canConfig {
@@ -23,7 +25,7 @@ constexpr uint32_t MSGID_RT_ANALOG = WHEEL_CONTROLLER_CANID + 0x03U;   // thrott
 constexpr uint32_t MSGID_RT_CURRENT = WHEEL_CONTROLLER_CANID + 0x06U;  // current input
 constexpr uint32_t MSGID_RT_FLUX = WHEEL_CONTROLLER_CANID + 0x08U;     // current input
 
-constexpr uint32_t MSGID_RT_TEMP = WHEEL_CONTROLLER_CANID + 0x02U;  // current input
+constexpr uint32_t MSGID_RT_TEMP = WHEEL_CONTROLLER_CANID + 0x02U;   // current input
 constexpr uint32_t MSGID_RT_SPEED = WHEEL_CONTROLLER_CANID + 0x05U;  // current input
 
 constexpr uint32_t MSGID_TX_PARAM = WHEEL_CONTROLLER_CANID + 0x21U;  // param request
@@ -64,8 +66,6 @@ constexpr uint16_t COMMAND_MSG_RATE = 10;
 
 constexpr uint16_t THROTTLE_THRESHOLD = 175;  // raw-count throttle threshold
 
-constexpr uint8_t TEST_TORQUE = 200;  // test torque value
-
 }  // namespace motorConfig
 
 namespace pumpConfig {
@@ -73,7 +73,8 @@ namespace pumpConfig {
 constexpr uint32_t PUMP_PWM_PIN = 28;
 
 constexpr int PUMP_PWM_FREQUENCY = 1000;  // Max allowed frequency is 1100Hz
-constexpr float PUMP_PWM_DUTYCYCLE = 30;  // Min allowed duty cycle is 13%
+
+constexpr float MIN_DUTYCYCLE = 13;
 
 }  // namespace pumpConfig
 
@@ -100,6 +101,12 @@ constexpr int gateDriveEnable = 5;
 constexpr int gateCommEnable = 4;
 
 }  // namespace gateConfig
+
+namespace ctlConfig {
+
+constexpr size_t LINE_SIZE = 64;
+
+}
 
 static inline auto readU16LE(const uint8_t* p) -> uint16_t {
     return static_cast<uint16_t>(p[0] | (p[1] << 8));

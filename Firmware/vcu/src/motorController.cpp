@@ -80,17 +80,19 @@ auto MotorController::getTorque() -> uint16_t {
     (void)dFlux;
     (void)qFlux;
 
-    return motorConfig::TEST_TORQUE;
+    uint16_t torqueOut = 0; // TODO: add torque calculation
+
+    return torqueOut;
 }
 
 void MotorController::poll() {
-    auto torque = getTorque();
+    auto torque = testEnabled ? testTorque : getTorque();
 
     bool disable = lockout || !enabled;
 
     auto torqueOut = !disable ? torque : 0;
 
-    MessageData data = CAN_DATA(torqueOut, 0, 0, 0, direction, 2, 1.5 * motorConfig::TEST_TORQUE, 0);
+    MessageData data = CAN_DATA(torqueOut & 0xFF, torqueOut >> 8, 0, 0, direction, 2, 1.5 * torqueOut, 0);
 
     CANController::write(motorConfig::MSGID_TX_COMMAND, &data);
 
@@ -128,4 +130,17 @@ void MotorController::onFault(const Message& msg) {
 
     MessageData data = CAN_DATA(motorConfig::FAULT_CLEAR_ADDR, 0, 1, 0, 0, 0, 0, 0);
     CANController::write(motorConfig::MSGID_TX_PARAM, &data);
+}
+
+void MotorController::setTestTorque(uint16_t torqueX10) {
+    testTorque = torqueX10;
+}
+void MotorController::setTestEnabled(bool on) {
+    testEnabled = on;
+}
+void MotorController::setEnable(bool on) {
+    enabled = on;
+}
+void MotorController::setDirection(bool on) {
+    direction = on;
 }
