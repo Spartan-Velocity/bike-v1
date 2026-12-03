@@ -19,6 +19,8 @@ constexpr uint32_t WHEEL_CONTROLLER_CANID = 0x0A0U;
 
 constexpr uint32_t MSGID_TX_COMMAND = WHEEL_CONTROLLER_CANID + 0x20U;  // heartbeat command
 constexpr uint32_t MSGID_RT_FAULT = WHEEL_CONTROLLER_CANID + 0x0BU;    // faulted
+constexpr uint32_t MSGID_RX_INTERNAL = WHEEL_CONTROLLER_CANID + 0x0AU;  // heartbeat command
+
 
 constexpr uint32_t MSGID_RT_ANALOG = WHEEL_CONTROLLER_CANID + 0x03U;   // throttle input
 constexpr uint32_t MSGID_RT_CURRENT = WHEEL_CONTROLLER_CANID + 0x06U;  // current input
