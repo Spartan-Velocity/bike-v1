@@ -3706,10 +3706,22 @@
 		(uuid "099a9834-bf9e-4726-a311-4cb9d7ae3d37")
 	)
 	(junction
+		(at 229.87 171.45)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2ad7df84-5c69-4e75-b201-34ad7b1839ee")
+	)
+	(junction
 		(at 114.3 262.89)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7023785a-51b3-4696-8a2b-dc3e1f86cff2")
+	)
+	(junction
+		(at 229.87 173.99)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "76d878b0-e34f-4cc3-8057-1037911ca005")
 	)
 	(junction
 		(at 153.67 167.64)
@@ -3863,7 +3875,7 @@
 	)
 	(wire
 		(pts
-			(xy 226.06 173.99) (xy 232.41 173.99)
+			(xy 226.06 173.99) (xy 229.87 173.99)
 		)
 		(stroke
 			(width 0)
@@ -3893,7 +3905,7 @@
 	)
 	(wire
 		(pts
-			(xy 226.06 171.45) (xy 232.41 171.45)
+			(xy 226.06 171.45) (xy 229.87 171.45)
 		)
 		(stroke
 			(width 0)
@@ -4030,6 +4042,16 @@
 			(type default)
 		)
 		(uuid "40c8c80a-7194-4f09-9f5e-d8cbd87d3acb")
+	)
+	(wire
+		(pts
+			(xy 229.87 180.34) (xy 257.81 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "442ab550-ed25-4bda-8e90-ed7ba2143fd4")
 	)
 	(wire
 		(pts
@@ -4243,6 +4265,16 @@
 	)
 	(wire
 		(pts
+			(xy 229.87 173.99) (xy 229.87 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "60383199-3add-490f-8003-dccb0211fe43")
+	)
+	(wire
+		(pts
 			(xy 132.08 231.14) (xy 132.08 233.68)
 		)
 		(stroke
@@ -4330,6 +4362,16 @@
 			(type default)
 		)
 		(uuid "8219dc5c-3348-47af-9d18-745410ad54a9")
+	)
+	(wire
+		(pts
+			(xy 257.81 165.1) (xy 257.81 167.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "854fddbe-d973-40cb-b434-1bf325e3c087")
 	)
 	(wire
 		(pts
@@ -4433,6 +4475,16 @@
 	)
 	(wire
 		(pts
+			(xy 229.87 160.02) (xy 229.87 171.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9f8f12a5-71db-4d44-bc65-3b379007ae4d")
+	)
+	(wire
+		(pts
 			(xy 48.26 114.3) (xy 48.26 116.84)
 		)
 		(stroke
@@ -4463,6 +4515,16 @@
 	)
 	(wire
 		(pts
+			(xy 229.87 173.99) (xy 232.41 173.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a508deff-417c-443e-a5b0-3e34baaa836c")
+	)
+	(wire
+		(pts
 			(xy 147.32 220.98) (xy 147.32 222.25)
 		)
 		(stroke
@@ -4470,6 +4532,16 @@
 			(type default)
 		)
 		(uuid "a6469ae4-3b46-41c3-b4d4-7c237b3b0208")
+	)
+	(wire
+		(pts
+			(xy 257.81 160.02) (xy 229.87 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a673426b-7317-46ec-8099-0a204d6a8f13")
 	)
 	(wire
 		(pts
@@ -4490,6 +4562,16 @@
 			(type default)
 		)
 		(uuid "aecaf05c-aa41-43bf-8581-1ea6a3c3b2fe")
+	)
+	(wire
+		(pts
+			(xy 229.87 171.45) (xy 232.41 171.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b3f21404-4a55-4ed2-8b82-cb70daaf0c69")
 	)
 	(wire
 		(pts
@@ -4550,6 +4632,16 @@
 			(type default)
 		)
 		(uuid "c4c228cd-03e7-4dca-b4b7-8f71cd849c16")
+	)
+	(wire
+		(pts
+			(xy 265.43 172.72) (xy 267.97 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c5ae6141-a1cb-4980-bd37-6a641e2b4a02")
 	)
 	(wire
 		(pts
@@ -4630,6 +4722,16 @@
 			(type default)
 		)
 		(uuid "d8b80a97-04a0-4617-9dc9-0213e5a8a4c3")
+	)
+	(wire
+		(pts
+			(xy 257.81 177.8) (xy 257.81 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d977e452-4565-45aa-9e26-7f42540f823a")
 	)
 	(wire
 		(pts
@@ -5836,6 +5938,30 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+	)
+	(global_label "D2"
+		(shape input)
+		(at 267.97 172.72 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "81d8ef18-6ab3-48f6-8eff-f4ed706f235d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 273.4347 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 	)
@@ -7304,6 +7430,90 @@
 			(project "vcu-version-3"
 				(path "/d95ca8b4-e7c4-4925-aa6c-926b23ef5bc4"
 					(reference "J8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Q_NPN_Darlington_EBC:Q_NPN_Darlington_EBC")
+		(at 260.35 172.72 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "66cc6b5f-70df-4cf0-8d13-e85d1b8df2b4")
+		(property "Reference" "Q8"
+			(at 263.906 176.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2N2222"
+			(at 265.684 178.816 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "PN2222:TO-92-3L_5P33X5P2_ONS"
+			(at 255.27 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 260.35 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "NPN Darlington transistor, emitter/base/collector"
+			(at 260.35 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "a8f2c2c4-72c6-4bd4-851d-0bab928baf1f")
+		)
+		(pin "1"
+			(uuid "45735547-2dd8-4b36-983c-dc74ab08bd54")
+		)
+		(pin "3"
+			(uuid "866af6b1-ae46-460e-85d2-1be0ee348c2a")
+		)
+		(instances
+			(project "vcu-version-3"
+				(path "/d95ca8b4-e7c4-4925-aa6c-926b23ef5bc4"
+					(reference "Q8")
 					(unit 1)
 				)
 			)
@@ -8797,6 +9007,88 @@
 			(project "vcu-version-3"
 				(path "/d95ca8b4-e7c4-4925-aa6c-926b23ef5bc4"
 					(reference "R7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "R_Small:R_Small")
+		(at 257.81 162.56 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "e01424d9-a437-4b52-b47e-26e67ef2ed69")
+		(property "Reference" "R10"
+			(at 260.35 161.2899 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "120"
+			(at 260.35 163.8299 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 257.81 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 257.81 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor, small symbol"
+			(at 257.81 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "3e07d205-6d1b-4429-b166-7f626134a51e")
+		)
+		(pin "1"
+			(uuid "66ff2394-9a66-4b24-ab7b-0eb0a480b21d")
+		)
+		(instances
+			(project "vcu-version-3"
+				(path "/d95ca8b4-e7c4-4925-aa6c-926b23ef5bc4"
+					(reference "R10")
 					(unit 1)
 				)
 			)

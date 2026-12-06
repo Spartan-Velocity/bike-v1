@@ -24,26 +24,26 @@ void MotorController::init() {
             paramRecieved = true;
         });
 
-    for (const auto& param : motorConfig::PARAMS) {
-        MessageData data = CAN_DATA(param[0] & 0xFF, param[0] >> 8, 1, 0, param[1] & 0xFF, param[1] >> 8, 0, 0);
+    // for (const auto& param : motorConfig::PARAMS) {
+    //     MessageData data = CAN_DATA(param[0] & 0xFF, param[0] >> 8, 1, 0, param[1] & 0xFF, param[1] >> 8, 0, 0);
 
-        paramRecieved = false;
-        paramOk = false;
-        expectedAddr = param[0];
-        CANController::write(motorConfig::MSGID_TX_PARAM, &data);
+    //     paramRecieved = false;
+    //     paramOk = false;
+    //     expectedAddr = param[0];
+    //     CANController::write(motorConfig::MSGID_TX_PARAM, &data);
 
-        elapsedMillis timeout{};
-        while (!paramRecieved && timeout < motorConfig::PARAM_RX_TIMEOUT) {
-            CANController::poll();
-        }
+    //     elapsedMillis timeout{};
+    //     while (!paramRecieved && timeout < motorConfig::PARAM_RX_TIMEOUT) {
+    //         CANController::poll();
+    //     }
 
-        if (!paramRecieved) {
-            Serial.printf("param %u timeout\n", param[0]);
-        }
-        if (!paramOk) {
-            Serial.printf("param %u failed\n", param[0]);
-        }
-    }
+    //     if (!paramRecieved) {
+    //         Serial.printf("param %u timeout\n", param[0]);
+    //     }
+    //     if (!paramOk) {
+    //         Serial.printf("param %u failed\n", param[0]);
+    //     }
+    // }
 
     CANController::requestMessages(motorConfig::MSGID_RT_FAULT, onFault);
 
@@ -52,10 +52,10 @@ void MotorController::init() {
             throttleVoltage = readU16LE(&msg.buf[0]) & 0x3FF;
         });
 
-    CANController::requestMessages(
-        motorConfig::MSGID_RT_CURRENT, [](const Message& msg) -> void {
-            throttleVoltage = readU16LE(&msg.buf[6]);
-        });
+    // CANController::requestMessages(
+    //     motorConfig::MSGID_RT_CURRENT, [](const Message& msg) -> void {
+    //         throttleVoltage = readU16LE(&msg.buf[6]);
+    //     });
 
     CANController::requestMessages(
         motorConfig::MSGID_RT_FLUX, [](const Message& msg) -> void {
@@ -63,14 +63,21 @@ void MotorController::init() {
             qFlux = readU16LE(&msg.buf[2]);
         });
 
+
+    // Voltage info: DC bus, output voltage
+    CANController::requestMessages(
+        motorConfig::MSGID_RT_VOLTAGE, [](const Message& msg) -> void {
+            dcBusVoltage = readS16LE(&msg.buf[0]);
+            outputVoltage = readS16LE(&msg.buf[2]);
+        });
+
     CANController::requestMessages(
         motorConfig::MSGID_RX_INTERNAL, [](const Message& msg) -> void {
             auto lock = bitRead(msg.buf[5], 7);
-            Serial.println(lock);
+            //Serial.println(lock);
             lockout = lock;
 
         });
-
 
     MessageData data = CAN_DATA(motorConfig::FAULT_CLEAR_ADDR, 0, 1, 0, 0, 0, 0, 0);
     CANController::write(motorConfig::MSGID_TX_PARAM, &data);
@@ -79,26 +86,43 @@ void MotorController::init() {
     Serial.println("Initalized Motor Controller");
 }
 
+
+
 auto MotorController::getTorque() -> uint16_t {
     (void)busCurrent;
-    (void)throttleVoltage;
+    // (void)throttleVoltage;
     (void)dFlux;
     (void)qFlux;
-
-    return motorConfig::TEST_TORQUE;
+    //(void)torque;
+    torque = (throttleVoltage >= 175) ? 10 : 0;
+    return torque;
 }
 
 void MotorController::poll() {
     auto torque = getTorque();
-
     bool enable = !(lockout || !enabled);
+    const uint8_t b0 = 0xE8;
+    const uint8_t b1 = 0x03;
+    enable = (torque >= 10) ? true : (elapsed >= 2000 || torque == 0);
+    //auto torqueOut = enable ? torque : 0;
+    //Serial.println(torqueOut);
+    MessageData data = CAN_DATA(0, 0, b0, b1, direction, enable ? 3 : 0, 1.5 * motorConfig::TEST_TORQUE, 0);
+    
+    //Serial.println(torque);
 
-    auto torqueOut = enable ? torque : 0;
+    // if (torque >= 10) { 
+    //     enable = true;
+    //    
+    // }
 
-    MessageData data = CAN_DATA(torqueOut, 0, 0, 0, direction, enable ? 3 : 0, 1.5 * motorConfig::TEST_TORQUE, 0);
+    // else if (elapsed >= 2000 && torque == 0) {
+    //     enable = false;
+        
+    // }
 
     CANController::write(motorConfig::MSGID_TX_COMMAND, &data);
 
+    
 }
 
 void MotorController::onFault(const Message& msg) {
@@ -109,9 +133,12 @@ void MotorController::onFault(const Message& msg) {
     }
     if (runFault & 0x00000400) {
         Serial.println("Under Voltage Error");
-    }
+    }//auto torqueOut = enable ? torque : 0;
+    //Serial.println(torqueOut);
     if (runFault & 0x00000100) {
-        Serial.println("Hardware Gate Fault");
+        //Serial.println("Hardware Gate Fault");
+         // MessageData data = CAN_DATA(motorConfig::FAULT_CLEAR_ADDR, 0, 1, 0, 0, 0, 0, 0);
+        // CANController::write(motorConfig::MSGID_TX_PARAM, &data);
     }
 
     if (runFault & 0x40000000) {
@@ -126,7 +153,4 @@ void MotorController::onFault(const Message& msg) {
     if (runFault & 0x00000020) {
         Serial.println("Accelerator Input Open");
     }
-
-    MessageData data = CAN_DATA(motorConfig::FAULT_CLEAR_ADDR, 0, 1, 0, 0, 0, 0, 0);
-    CANController::write(motorConfig::MSGID_TX_PARAM, &data);
 }

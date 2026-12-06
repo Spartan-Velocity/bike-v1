@@ -47,7 +47,7 @@ void CANController::init() {
 
     if (canConfig::canMonitorEnabled) {
         getBus().onReceive(sniffMessage);
-        // getBus().onTransmit(sniffMessage);
+        // getBus().onTran0smit(sniffMessage);
     }
 
     // Preserve a TX mailbox always
