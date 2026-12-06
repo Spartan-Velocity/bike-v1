@@ -15,22 +15,17 @@ using Message = CAN_message_t;
 using MessageHandler = _MB_ptr;
 using MessageData = uint8_t[8];
 
-struct CANController {
-  public:
+class CANController {
+public:
     static void requestMessages(uint32_t id, MessageHandler handler);
-    static void requestMessageTemp(uint32_t id, MessageHandler handler);
 
-    static auto requestWriteMailbox() -> FLEXCAN_MAILBOX;
-
-    static void write(uint32_t id, const MessageData* data);
-    static void write(FLEXCAN_MAILBOX mailbox, uint32_t id, const MessageData* data);
+    static void write(uint32_t id, const MessageData* data, bool extended = false);
 
     static void init();
     static void poll();
 
-  private:
+private:
     inline static uint8_t usedMailboxes{0};
-    inline static FLEXCAN_MAILBOX tempBox{};
 
     static void sniffMessage(const Message& msg);
 

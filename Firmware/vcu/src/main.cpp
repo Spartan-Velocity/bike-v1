@@ -3,14 +3,15 @@
 #include <elapsedMillis.h>
 
 #include "canController.hpp"
-#include "displayController.hpp"
+#include "config.hpp"
 #include "motorController.hpp"
+#include "pumpController.hpp"
 
 namespace {
 
 void initSerial() {
     elapsedMillis timeout{};
-    Serial.begin(115200);
+    Serial.begin(SERIAL_BAUD);
 
     while (!Serial && timeout < 3000) {
     }
@@ -23,12 +24,15 @@ void setup() {
     initSerial();
 
     CANController::init();
-    motor.init();
-
-    DisplayController::writeVal("loaded", 1);
+    MotorController::init();
+    PumpController::init();
+    
 }
 
 void loop() {
     CANController::poll();
-    motor.poll();
+    MotorController::poll();
+    
+
+   
 }
