@@ -100,6 +100,19 @@ constexpr uint16_t DISPLAY_TIMEOUT = 5000;
 
 }  // namespace displayConfig
 
+
+namespace chargerConfig {
+
+    constexpr int TIMEOUT = 1000;
+
+    constexpr uint16_t MAX_VOLTAGE = 2128;   // 0.1 V/bit -> 247.8 V
+    constexpr uint16_t MAX_AMPERAGE = 60;   // 0.1 A/bit -> 20.0 A
+
+    constexpr uint32_t MSGID_TX_COMMAND = 0x1806E5F4;
+
+}
+
+
 namespace gateConfig {
 
 constexpr int gateLedGreen = 7;

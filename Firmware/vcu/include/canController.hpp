@@ -17,7 +17,7 @@ using MessageData = uint8_t[8];
 
 class CANController {
 public:
-    static void requestMessages(uint32_t id, MessageHandler handler);
+    static void requestMessages(uint32_t id, MessageHandler handler, bool extended = false);
 
     static void write(uint32_t id, const MessageData* data, bool extended = false);
 
@@ -26,6 +26,8 @@ public:
 
 private:
     inline static uint8_t usedMailboxes{0};
+
+    inline static FLEXCAN_MAILBOX transmitBox;
 
     static void sniffMessage(const Message& msg);
 

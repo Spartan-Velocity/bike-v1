@@ -78,6 +78,9 @@ void MotorController::init() {
 
         });
 
+    
+  
+
     MessageData data = CAN_DATA(motorConfig::FAULT_CLEAR_ADDR, 0, 1, 0, 0, 0, 0, 0);
     CANController::write(motorConfig::MSGID_TX_PARAM, &data);
 
@@ -93,36 +96,26 @@ auto MotorController::getTorque() -> uint16_t {
     (void)dFlux;
     (void)qFlux;
     //(void)torque;
-    torque = (throttleVoltage >= 175) ? 10 : 0;
-    return torque;
+    auto tout = (uint8_t)(0.65 * (throttleVoltage - 175));
+    torque = (throttleVoltage >= 175) ? (10) : 0;
+
+    return torque; 
 }
+
 
 void MotorController::poll() {
-    auto torque = getTorque();
+    getTorque();
     bool enable = !(lockout || !enabled);
-    const uint8_t b0 = 0xE8;
-    const uint8_t b1 = 0x03;
-    enable = (torque >= 10) ? true : (elapsed >= 2000 || torque == 0);
+    const uint8_t b0 = 0;//0xE8;
+    const uint8_t b1 = 0;//0x03;
+    const uint8_t test = 50;
+    enable = (torque >= 10) ? true : false;
     //auto torqueOut = enable ? torque : 0;
     //Serial.println(torqueOut);
-    MessageData data = CAN_DATA(0, 0, b0, b1, direction, enable ? 3 : 0, 1.5 * motorConfig::TEST_TORQUE, 0);
-    
-    //Serial.println(torque);
-
-    // if (torque >= 10) { 
-    //     enable = true;
-    //    
-    // }
-
-    // else if (elapsed >= 2000 && torque == 0) {
-    //     enable = false;
-        
-    // }
-
+    MessageData data = CAN_DATA(test, 0, b0, b1, direction, enable ? 3 : 0, 1.5 * motorConfig::TEST_TORQUE, 0);
     CANController::write(motorConfig::MSGID_TX_COMMAND, &data);
-
-    
 }
+
 
 void MotorController::onFault(const Message& msg) {
     auto runFault = readU32LE(&msg.buf[4]);

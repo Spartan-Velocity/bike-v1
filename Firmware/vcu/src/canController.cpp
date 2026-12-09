@@ -18,11 +18,11 @@ void CANController::sniffMessage(const Message& msg) {
     Serial.println();
 }
 
-void CANController::requestMessages(uint32_t id, _MB_ptr handler) {
+void CANController::requestMessages(uint32_t id, _MB_ptr handler, bool extended) {
     auto mailbox = FLEXCAN_MAILBOX(usedMailboxes);
 
-    getBus().setMB(mailbox, RX);
-    getBus().setMBFilter(mailbox, id);
+    getBus().setMB(mailbox, RX, extended ? EXT : STD);
+    getBus().setMBFilter(ACCEPT_ALL);
     getBus().onReceive(mailbox, handler);
     getBus().enableMBInterrupt(mailbox);
 
@@ -45,14 +45,16 @@ void CANController::init() {
     getBus().begin();
     getBus().setBaudRate(canConfig::CAN_BAUD_RATE);
 
-    if (canConfig::canMonitorEnabled) {
-        getBus().onReceive(sniffMessage);
-        // getBus().onTran0smit(sniffMessage);
-    }
-
     // Preserve a TX mailbox always
-    auto transmitBox = FLEXCAN_MAILBOX(usedMailboxes++);
-    getBus().setMB(transmitBox, TX);
+    transmitBox = FLEXCAN_MAILBOX(usedMailboxes++);
+    getBus().setMB(transmitBox, TX);        
+    getBus().enableMBInterrupt(transmitBox);
+
+      if (canConfig::canMonitorEnabled) {
+        getBus().onReceive(sniffMessage);
+        getBus().onTransmit(sniffMessage);
+
+    }
 
     getBus().events();
 

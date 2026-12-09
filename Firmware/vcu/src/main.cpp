@@ -6,6 +6,7 @@
 #include "config.hpp"
 #include "motorController.hpp"
 #include "pumpController.hpp"
+#include "chargerController.hpp"
 
 namespace {
 
@@ -24,15 +25,15 @@ void setup() {
     initSerial();
 
     CANController::init();
-    MotorController::init();
-    PumpController::init();
+    //MotorController::init();
+    // PumpController::init();
     
 }
 
 void loop() {
     CANController::poll();
-    MotorController::poll();
-    
+    //MotorController::poll();
+    ChargerController::poll();
 
    
 }
