@@ -66,7 +66,9 @@ Temperature Derate Settings:
 
 Canbus Messages:
 |Enabled|  |ID   |  |Length|  |Byte0        |  |Byte1      |  |Byte2       |  |Byte3      |  |Byte4      |  |Byte5         |  |Byte6        |  |Byte7   |
+ 
  Yes        0x019    8         Average Tem      Maximum Pac    Pack SOC        High Temper    Low Tempera    High Cell Volt    Low Cell Volt    Checksum
+ 
  Yes        0x020    8         DTC Flags #1     Blank          DTC Flags #2    Dl USE         Blank          Blank             Blank            Checksum
  
 

@@ -78,9 +78,6 @@ void MotorController::init() {
 
         });
 
-    
-  
-
     MessageData data = CAN_DATA(motorConfig::FAULT_CLEAR_ADDR, 0, 1, 0, 0, 0, 0, 0);
     CANController::write(motorConfig::MSGID_TX_PARAM, &data);
 
